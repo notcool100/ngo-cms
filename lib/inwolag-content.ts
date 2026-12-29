@@ -59,7 +59,7 @@ export const INWOLAG_CONTENT = {
 		names: ["Adv. Indira K. Shreesh"],
 		children: [
 			{ title: "Vice Chairperson", names: ["Adv. Uma Tamang"] },
-			{ title: "Secretary", names: ["Adv. Kaushila Rai"] },
+			{ title: "General Secretary", names: ["Adv. Kaushila Rai"] },
 			{ title: "Treasurer", names: ["Adv. Ritu Thapa"] },
 			{
 				title: "Executive Members",
@@ -308,7 +308,7 @@ export const INWOLAG_CONTENT = {
 	],
 	aboutSections: [
 		{
-			title: "Our ission",
+			title: "Our Mission",
 			subtitle: "An egalitarian and prospective society",
 			type: "mission",
 			order: 1,
@@ -459,8 +459,9 @@ export const INWOLAG_CONTENT = {
 			title:
 				"Exploring Sustainability in Trophy Hunting Practices at Dhorpatan Hunting Reserve, Nepal: A Balancing Act?",
 			slug: "exploring-sustainability-in-trophy-hunting-practices-2024",
+			authorName: "Adv. Indira Kumari Shreesh" as string | null,
 			type: "REPORT",
-			publishedAt: "2024-09-01",
+			publishedAt: "2024-09-01" as string | null,
 			featured: true,
 			description: sectionToHtml([
 				"This 2024 study assesses the sustainability of the Dhorpatan Hunting Reserve by examining socioeconomic, cultural, and ecological impacts on Indigenous Peoples and Local Communities (IPLCs), wildlife trends, land cover change, and the financial viability of trophy hunting.",
@@ -472,8 +473,9 @@ export const INWOLAG_CONTENT = {
 		{
 			title: "Testimonies of Tanahu Hydropower affected Magar Indigenous Women",
 			slug: "testimonies-of-tanahu-hydropower-affected-magar-indigenous-women",
+			authorName: "Adv. Ritu Thapa" as string | null,
 			type: "REPORT",
-			publishedAt: "2025-01-01",
+			publishedAt: "2025-01-01" as string | null,
 			featured: true,
 			description: sectionToHtml([
 				"This research documents how the Tanahu Hydropower Project threatens the ancestral lands, cultural spaces, spiritual sites, and traditional livelihoods of Magar Indigenous women.",
@@ -485,8 +487,9 @@ export const INWOLAG_CONTENT = {
 		{
 			title: "Women & Rivers (Beyond Borders)",
 			slug: "women-and-rivers-beyond-borders",
+			authorName: null as string | null,
 			type: "REPORT",
-			publishedAt: "2025-05-01",
+			publishedAt: "2025-05-01" as string | null,
 			featured: true,
 			description: sectionToHtml([
 				"This cross-border study explores the causes of dying rivers and pathways for river restoration across Nepal and India, with a focus on Indigenous communities and women living near seven river valleys.",
@@ -499,8 +502,9 @@ export const INWOLAG_CONTENT = {
 			title:
 				"Beyond the Dam: Intangible Loss and Damage to the Magar Indigenous Communities in Nepal",
 			slug: "beyond-the-dam-intangible-loss-and-damage",
+			authorName: null as string | null,
 			type: "REPORT",
-			publishedAt: "2025-06-01",
+			publishedAt: "2025-06-01" as string | null,
 			featured: true,
 			description: sectionToHtml([
 				"This research documents the profound intangible and long-term losses experienced by the Indigenous Magar community affected by the Tanahu Hydropower Project on Nepal's Seti River.",
@@ -513,8 +517,9 @@ export const INWOLAG_CONTENT = {
 			title:
 				"Assessing Gender Impacts of Proposed Iron Mining in Jhumlawang, Bhume Rural Municipality-3, East Rukum",
 			slug: "assessing-gender-impacts-of-proposed-iron-mining-jhumlawang",
+			authorName: "Adv. Indira Kumari Shreesh, Dr. Kamal Thapa" as string | null,
 			type: "REPORT",
-			publishedAt: "2025-05-15",
+			publishedAt: "2025-05-15" as string | null,
 			featured: false,
 			description: sectionToHtml([
 				"This technical survey examines the gendered impacts of a proposed iron mining project on Indigenous Magar and Dalit women in Jhumlawang, East Rukum.",
@@ -527,8 +532,9 @@ export const INWOLAG_CONTENT = {
 			title:
 				"Assessing Socio-Economic, Education, and Perceptions of Indigenous Peoples and Local Communities in and around Dhorpatan Hunting Reserve, Nepal",
 			slug: "assessing-socio-economic-education-and-perceptions-dhorpatan",
+			authorName: "Dr. Kamal Thapa" as string | null,
 			type: "REPORT",
-			publishedAt: "2024-09-15",
+			publishedAt: "2024-09-15" as string | null,
 			featured: false,
 			description: sectionToHtml([
 				"This study explores socioeconomic conditions, education, and conservation perceptions among Indigenous Peoples and Local Communities in and around Dhorpatan Hunting Reserve.",
@@ -541,8 +547,9 @@ export const INWOLAG_CONTENT = {
 			title:
 				"Perception of Indigenous Bote and Tharus on Existing Conservation Approaches in Paithani Village of Chitwan National Park and Buffer Zone",
 			slug: "perception-of-bote-and-tharus-on-conservation-approaches-patihani",
+			authorName: "Dr. Kamal Thapa, Adv. Indira Kumari Shreesh, Adv. Mon Kumari Rai, Arzoo Rana Thapa" as string | null,
 			type: "REPORT",
-			publishedAt: "2024-08-01",
+			publishedAt: "2024-08-01" as string | null,
 			featured: false,
 			description: sectionToHtml([
 				"This study evaluates the perceptions of Bote and Tharu Indigenous peoples regarding conservation approaches in and around Chitwan National Park and its buffer zone.",
@@ -555,8 +562,9 @@ export const INWOLAG_CONTENT = {
 			title:
 				"Perception of Indigenous Peoples on Existing Conservation Approaches in Barahakshetra Municipality-11, Koshi Tappu Wildlife Reserve, Nepal",
 			slug: "perception-of-indigenous-peoples-on-conservation-approaches-koshi-tappu",
+			authorName: "Dr. Kamal Thapa, Adv. Indira Kumari Shreesh, Adv. Kaushila Rai, Adv. Uma Tamang" as string | null,
 			type: "REPORT",
-			publishedAt: "2024-10-01",
+			publishedAt: "2024-10-01" as string | null,
 			featured: false,
 			description: sectionToHtml([
 				"This study examines the perceptions of Indigenous Majhi communities toward conservation practices in the Koshi Tappu Wildlife Reserve buffer zone.",
@@ -569,8 +577,9 @@ export const INWOLAG_CONTENT = {
 			title:
 				"Aspiration and Realities to Imagine Violence Free Lives for Indigenous Women and Indigenous Women with Disabilities",
 			slug: "aspiration-and-realities-violence-free-lives",
+			authorName: "Sushila Kumari Thapa Magar" as string | null,
 			type: "REPORT",
-			publishedAt: "2021-11-01",
+			publishedAt: "2021-11-01" as string | null,
 			featured: false,
 			description: sectionToHtml([
 				"This research, developed under the joint initiative 'Claiming Our Voices: Beijing+25 Review and Follow-Up,' centers the lived realities of violence against Indigenous Women and Indigenous Women with Disabilities in Nepal.",
@@ -583,8 +592,9 @@ export const INWOLAG_CONTENT = {
 			title:
 				"Baseline Report for Addressing Collective Land in Relation to Land-for-Land Compensation",
 			slug: "baseline-report-for-addressing-collective-land-compensation",
+			authorName: "Nanda Kandangwa" as string | null,
 			type: "REPORT",
-			publishedAt: "2025-12-01",
+			publishedAt: "2025-12-01" as string | null,
 			featured: false,
 			description: sectionToHtml([
 				"This baseline report documents the claims of Indigenous Magar communities whose ancestral and collective lands are being submerged by the Tanahu Hydropower Project.",
@@ -597,8 +607,9 @@ export const INWOLAG_CONTENT = {
 			title:
 				"CEDAW General Recommendation 39 on the Rights of Indigenous Women and Girls (Nepali Translation)",
 			slug: "cedaw-general-recommendation-39-nepali-translation",
+			authorName: null as string | null,
 			type: "OTHER",
-			publishedAt: "2022-01-01",
+			publishedAt: "2022-01-01" as string | null,
 			featured: false,
 			description: sectionToHtml([
 				"This Nepali translation of CEDAW General Recommendation 39 outlines the structural and intersecting discrimination faced by Indigenous women and girls, and clarifies state obligations under international law.",
@@ -609,12 +620,25 @@ export const INWOLAG_CONTENT = {
 			title:
 				"Indigenous Rights in Nepal's Protected Areas: Policy Analysis of the National Parks and Wildlife Conservation Act",
 			slug: "indigenous-rights-in-nepals-protected-areas-policy-analysis",
+			authorName: null as string | null,
 			type: "REPORT",
-			publishedAt: "2024-01-01",
+			publishedAt: null as string | null,
 			featured: false,
 			description: sectionToHtml([
 				"This review examines whether Nepal's current protected area legislation is compatible with the rights of Indigenous peoples, women, and local communities who live in and around protected areas.",
 				"It concludes that prevailing laws remain exclusionary and recommends legal reform, stronger implementation of international standards, empirical review of abuses in protected areas, and greater recognition of Indigenous leadership and participation.",
+			]),
+		},
+		{
+			title:
+				"Does Nepal's Protected Area System Recognize Indigenous Peoples and Indigenous Women?",
+			slug: "does-nepals-protected-area-system-recognize-indigenous-peoples-and-women",
+			authorName: null as string | null,
+			type: "REPORT",
+			publishedAt: null as string | null,
+			featured: false,
+			description: sectionToHtml([
+				"Review report on the legislation of the protected area system in Nepal, examining how Indigenous peoples and women have become refugees within the protected area system.",
 			]),
 		},
 	],

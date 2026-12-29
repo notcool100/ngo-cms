@@ -90,7 +90,7 @@ export async function GET(request: NextRequest) {
 				tags: true,
 			},
 			orderBy: {
-				publishedAt: "desc",
+				publishedAt: { sort: "desc", nulls: "last" },
 			},
 			take: limit,
 		});
@@ -261,11 +261,14 @@ export async function PUT(request: NextRequest) {
 			}
 		}
 
-		// Generate new slug from title
-		const newSlug = title
-			.toLowerCase()
-			.replace(/[^a-z0-9]+/g, "-")
-			.replace(/(^-|-$)/g, "");
+		// Keep the existing URL unless the title actually changed
+		const newSlug =
+			title === existingPublication.title
+				? currentSlug
+				: title
+						.toLowerCase()
+						.replace(/[^a-z0-9]+/g, "-")
+						.replace(/(^-|-$)/g, "");
 
 		// Check if new slug already exists (for a different publication)
 		if (newSlug !== currentSlug) {

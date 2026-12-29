@@ -1,10 +1,11 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { join, extname } from "node:path";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { hasPermission } from "@/lib/permissions";
+import { uploadRoot } from "@/lib/uploads";
 import type { Role } from "@prisma/client";
 
 interface SessionUser {
@@ -75,10 +76,10 @@ export async function POST(request: NextRequest) {
 		// Determine folder based on file type
 		const isImage = file.type.startsWith("image");
 		const folder = isImage ? "images" : "documents";
-		const publicPath = join(process.cwd(), "public", folder);
+		const publicPath = join(uploadRoot(), folder);
 		const filePath = join(publicPath, filename);
 
-		// Write file to public folder
+		await mkdir(publicPath, { recursive: true });
 		await writeFile(filePath, buffer);
 
 		// Return the public URL

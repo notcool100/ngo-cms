@@ -77,7 +77,9 @@ export default function PublicationPage() {
 
 						<div className="mt-4 space-y-6">
 							<div className="text-base text-gray-500">
-								{pub.author?.name && <p>By {pub.author.name}</p>}
+								{(pub.authorName || pub.author?.name) && (
+									<p>By {pub.authorName || pub.author?.name}</p>
+								)}
 								{pub.publishedAt && (
 									<p>
 										Published on{" "}

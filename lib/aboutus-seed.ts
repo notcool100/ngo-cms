@@ -1,44 +1,13 @@
-import { PrismaClient, TeamType } from "@prisma/client";
+import { PrismaClient } from "@prisma/client";
 
-import { INWOLAG_CONTENT } from "./inwolag-content";
+import { syncAbout, syncOptionsFromEnv } from "./inwolag-sync";
 
 const prisma = new PrismaClient();
 
-async function main() {
-	console.log("Seeding INWOLAG about data...");
-
-	await prisma.aboutSection.deleteMany({});
-	await prisma.aboutSection.createMany({
-		data: INWOLAG_CONTENT.aboutSections.map((section) => ({
-			title: section.title,
-			subtitle: section.subtitle,
-			content: section.content,
-			order: section.order,
-			type: section.type,
-			active: true,
-		})),
-	});
-
-	await prisma.teamMember.deleteMany({});
-	await prisma.teamMember.createMany({
-		data: INWOLAG_CONTENT.teamMembers.map((member) => ({
-			name: member.name,
-			position: member.position,
-			bio: member.bio,
-			order: member.order,
-			active: true,
-			teamType: member.teamType as TeamType,
-		})),
-	});
-
-	console.log("INWOLAG about seed complete.");
-}
-
-main()
+syncAbout(prisma, syncOptionsFromEnv())
+	.then(() => console.log("syncAbout completed."))
 	.catch((error) => {
-		console.error("Error seeding database:", error);
-		process.exit(1);
+		console.error(error);
+		process.exitCode = 1;
 	})
-	.finally(async () => {
-		await prisma.$disconnect();
-	});
+	.finally(() => prisma.$disconnect());

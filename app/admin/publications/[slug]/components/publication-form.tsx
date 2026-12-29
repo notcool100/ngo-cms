@@ -86,7 +86,15 @@ export const PublicationForm: React.FC<PublicationFormProps> = ({
 
 	const form = useForm<PublicationFormValues>({
 		resolver: zodResolver(formSchema),
-		defaultValues: initialData || {
+		defaultValues: initialData
+			? {
+					...initialData,
+					coverImage: initialData.coverImage ?? "",
+					categoryId: initialData.categoryId ?? undefined,
+					authorId: initialData.authorId ?? "",
+					authorName: initialData.authorName ?? "",
+				}
+			: {
 			title: "",
 			description: "",
 			fileUrl: "",

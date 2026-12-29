@@ -71,6 +71,18 @@ INWOLAG is a full-featured website for a women's empowerment NGO that includes b
    npm run dev
 6. Open [http://localhost:3000](http://localhost:3000)
 
+### Run with Docker
+
+One container serves both the frontend and the backend API. Requires Docker Compose 2.17+.
+
+```bash
+cp .env.example .env       # then set DATABASE_URL, NEXTAUTH_URL and NEXTAUTH_SECRET
+docker compose up -d --build
+docker compose exec app npx prisma db seed   # first run only
+```
+
+Migrations run automatically before the app starts. Uploaded files are kept in the `uploads` volume.
+
 ### Environment Variables
 The following environment variables are required:
 # Database

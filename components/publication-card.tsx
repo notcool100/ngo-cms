@@ -36,10 +36,15 @@ export function PublicationCard({ publication }: PublicationCardProps) {
 						}}
 					/>
 				</CardContent>
-				<CardFooter className="p-4 pt-0 text-sm text-muted-foreground">
-					{publication.publishedAt
-						? format(new Date(publication.publishedAt), "MMM dd, yyyy")
-						: "Draft"}
+				<CardFooter className="flex-col items-start gap-1 p-4 pt-0 text-sm text-muted-foreground">
+					{publication.authorName && <span>By {publication.authorName}</span>}
+					{publication.publishedAt ? (
+						<span>
+							{format(new Date(publication.publishedAt), "MMM dd, yyyy")}
+						</span>
+					) : (
+						!publication.published && <span>Draft</span>
+					)}
 				</CardFooter>
 			</Card>
 		</Link>
