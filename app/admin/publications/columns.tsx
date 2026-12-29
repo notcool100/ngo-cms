@@ -50,7 +50,9 @@ export const publicationsColumns: ColumnDef<PublicationColumn>[] = [
 		cell: ({ row }) =>
 			row.original.publishedAt
 				? format(new Date(row.original.publishedAt), "MMM dd, yyyy")
-				: "Not published",
+				: row.original.published
+					? "Undated"
+					: "Not published",
 	},
 	{
 		accessorKey: "createdAt",

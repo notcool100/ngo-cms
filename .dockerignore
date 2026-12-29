@@ -1,0 +1,15 @@
+.git
+.next
+node_modules
+.env
+.env.*
+live.env
+.vscode
+.vercel
+docker-compose.yaml
+azure-pipelines.yml
+partnerlogo
+pdf_content.txt
+*.pdf
+!public/**
+*.tsbuildinfo

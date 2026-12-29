@@ -16,7 +16,6 @@ import {
 import { Container } from "@/components/ui/container";
 import { PublicationCard } from "@/components/publication-card";
 import { usePublications } from "@/hooks/use-publications";
-import { useUsers } from "@/hooks/use-users";
 import { Heading } from "@/components/ui/heading";
 
 const container = {
@@ -37,18 +36,34 @@ const item = {
 export default function PublicationsPage() {
 	const [search, setSearch] = useState("");
 	const [type, setType] = useState<string | null>(null);
-	const [authorId, setAuthorId] = useState<string | null>(null);
+	const [author, setAuthor] = useState<string | null>(null);
 
 	const { data: publications = [], isLoading: loadingPublications } =
 		usePublications();
-	const { data: users = [], isLoading: loadingUsers } = useUsers();
+	const authors = Array.from(
+		new Set(
+			publications.flatMap(
+				(publication) =>
+					publication.authorName
+						?.split(",")
+						.map((name) => name.trim())
+						.filter(Boolean) ?? [],
+			),
+		),
+	).sort();
 
 	const filteredPublications = publications.filter((publication) => {
 		const matchesSearch = publication.title
 			.toLowerCase()
 			.includes(search.toLowerCase());
-		const matchesType = type ? publication.type === type : true;
-		const matchesAuthor = authorId ? publication.authorId === authorId : true;
+		const matchesType =
+			type && type !== "all" ? publication.type === type : true;
+		const matchesAuthor =
+			author && author !== "all"
+				? (publication.authorName
+						?.split(",")
+						.some((name) => name.trim() === author) ?? false)
+				: true;
 		return matchesSearch && matchesType && matchesAuthor;
 	});
 
@@ -81,7 +96,7 @@ export default function PublicationsPage() {
 							onChange={(e) => setSearch(e.target.value)}
 						/>
 					</div>
-					<Select onValueChange={setType}>
+					<Select value={type ?? ""} onValueChange={setType}>
 						<SelectTrigger>
 							<SelectValue placeholder="Filter by type" />
 						</SelectTrigger>
@@ -94,15 +109,15 @@ export default function PublicationsPage() {
 							<SelectItem value="OTHER">Other</SelectItem>
 						</SelectContent>
 					</Select>
-					<Select onValueChange={setAuthorId}>
+					<Select value={author ?? ""} onValueChange={setAuthor}>
 						<SelectTrigger>
 							<SelectValue placeholder="Filter by author" />
 						</SelectTrigger>
 						<SelectContent>
 							<SelectItem value="all">All Authors</SelectItem>
-							{users.map((user) => (
-								<SelectItem key={user.id} value={user.id}>
-									{user.name || user.email}
+							{authors.map((name) => (
+								<SelectItem key={name} value={name}>
+									{name}
 								</SelectItem>
 							))}
 						</SelectContent>
@@ -132,13 +147,13 @@ export default function PublicationsPage() {
 								Try adjusting your search or filters
 							</p>
 						</div>
-						{(search || type || authorId) && (
+						{(search || type || author) && (
 							<Button
 								variant="outline"
 								onClick={() => {
 									setSearch("");
 									setType(null);
-									setAuthorId(null);
+									setAuthor(null);
 								}}
 							>
 								Clear filters

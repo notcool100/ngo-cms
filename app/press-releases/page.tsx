@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 	description: "Latest press releases, news, and updates from INWOLAG",
 };
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 async function getPressReleases() {
 	try {

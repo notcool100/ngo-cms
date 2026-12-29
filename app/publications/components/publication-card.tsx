@@ -54,7 +54,9 @@ export const PublicationCard: React.FC<PublicationCardProps> = ({ data }) => {
 					</div>
 				</CardContent>
 				<CardFooter className="p-4 pt-0 text-sm text-muted-foreground">
-					{data.author?.name && <span>By {data.author.name}</span>}
+					{(data.authorName || data.author?.name) && (
+						<span>By {data.authorName || data.author?.name}</span>
+					)}
 					{data.publishedAt && (
 						<span className="ml-auto">
 							{format(new Date(data.publishedAt), "MMM dd, yyyy")}
