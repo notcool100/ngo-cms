@@ -2,8 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import prisma from "@/lib/prisma";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { checkPermission } from "@/lib/api-permissions";
 
 // Schema for attendee status update
 const attendeeUpdateSchema = z.object({
@@ -15,11 +14,8 @@ export async function PATCH(
 	{ params }: { params: { id: string; attendeeId: string } },
 ) {
 	try {
-		// Check authentication
-		const session = await getServerSession(authOptions);
-		if (!session) {
-			return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-		}
+		const permission = await checkPermission("manage:events");
+		if (!permission.success) return permission.response;
 
 		const body = await req.json();
 		const validatedData = attendeeUpdateSchema.parse(body);
@@ -80,11 +76,8 @@ export async function DELETE(
 	{ params }: { params: { id: string; attendeeId: string } },
 ) {
 	try {
-		// Check authentication
-		const session = await getServerSession(authOptions);
-		if (!session) {
-			return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-		}
+		const permission = await checkPermission("manage:events");
+		if (!permission.success) return permission.response;
 
 		// Check if the attendee exists
 		const attendee = await prisma.attendee.findUnique({

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
+import { checkPermission } from '@/lib/api-permissions';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -11,12 +12,12 @@ export async function GET(request: NextRequest) {
       const post = await prisma.post.findUnique({
         where: { slug },
         include: {
-          author: { select: { id: true, name: true, email: true } },
+          author: { select: { id: true, name: true } },
           category: true,
           tags: true,
         },
       });
-      if (!post) {
+      if (!post || (!post.published && !(await checkPermission('manage:content')).success)) {
         return NextResponse.json({ error: 'Post not found' }, { status: 404 });
       }
       return NextResponse.json(post);
@@ -40,6 +41,9 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    const permission = await checkPermission('manage:content');
+    if (!permission.success) return permission.response;
+
     const data = await request.json();
     const { title, slug, content, excerpt, featured, published, publishedAt, authorId, categoryId, tagIds, image } = data;
 
@@ -66,6 +70,9 @@ export async function POST(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
   try {
+    const permission = await checkPermission('manage:content');
+    if (!permission.success) return permission.response;
+
     const data = await request.json();
     const { id, title, slug, content, excerpt, featured, published, publishedAt, authorId, categoryId, tagIds, image } = data;
 
@@ -93,6 +100,9 @@ export async function PUT(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   try {
+    const permission = await checkPermission('delete:content');
+    if (!permission.success) return permission.response;
+
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');
     if (!id) {

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import prisma from "@/lib/prisma";
+import { checkPermission } from "@/lib/api-permissions";
 
 // Schema for attendee validation
 const attendeeSchema = z.object({
@@ -15,6 +16,9 @@ export async function GET(
 	{ params }: { params: { id: string } },
 ) {
 	try {
+		const permission = await checkPermission("manage:events");
+		if (!permission.success) return permission.response;
+
 		const attendees = await prisma.attendee.findMany({
 			where: {
 				eventId: params.id,

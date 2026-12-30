@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
+import { checkPermission } from '@/lib/api-permissions';
 
 export async function GET(request: NextRequest) {
   try {
@@ -41,6 +42,9 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    const permission = await checkPermission('manage:content');
+    if (!permission.success) return permission.response;
+
     const data = await request.json();
     const { name, slug } = data;
 
@@ -67,6 +71,9 @@ export async function POST(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
   try {
+    const permission = await checkPermission('manage:content');
+    if (!permission.success) return permission.response;
+
     const data = await request.json();
     const { id, name, slug } = data;
 
@@ -94,6 +101,9 @@ export async function PUT(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   try {
+    const permission = await checkPermission('delete:content');
+    if (!permission.success) return permission.response;
+
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');
     if (!id) {

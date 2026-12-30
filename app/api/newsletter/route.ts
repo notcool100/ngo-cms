@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import prisma from "@/lib/prisma";
+import { checkPermission } from "@/lib/api-permissions";
 
 // Schema for newsletter subscription validation
 const newsletterSchema = z.object({
@@ -10,6 +11,9 @@ const newsletterSchema = z.object({
 
 export async function GET(req: Request) {
 	try {
+		const permission = await checkPermission("manage:messages");
+		if (!permission.success) return permission.response;
+
 		const { searchParams } = new URL(req.url);
 		const active = searchParams.get("active") === "true";
 		const search = searchParams.get("search") || "";
@@ -109,6 +113,9 @@ export async function POST(req: Request) {
 
 export async function DELETE(req: Request) {
 	try {
+		const permission = await checkPermission("manage:messages");
+		if (!permission.success) return permission.response;
+
 		const { searchParams } = new URL(req.url);
 		const email = searchParams.get("email");
 

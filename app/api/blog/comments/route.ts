@@ -1,11 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
+import { checkPermission } from '@/lib/api-permissions';
 
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const postId = searchParams.get('postId');
     const commentId = searchParams.get('id');
+
+    // Only the comments of a given post are public
+    if (commentId || !postId) {
+      const permission = await checkPermission('manage:content');
+      if (!permission.success) return permission.response;
+    }
 
     if (commentId) {
       // Get single comment by id
@@ -38,7 +45,13 @@ export async function GET(request: NextRequest) {
           },
         },
       });
-      return NextResponse.json(comments);
+      // Do not expose commenters' email addresses
+      return NextResponse.json(
+        comments.map(({ email: _email, replies, ...comment }) => ({
+          ...comment,
+          replies: replies.map(({ email: _replyEmail, ...reply }) => reply),
+        })),
+      );
     } else {
       // Get all comments (admin only)
       const comments = await prisma.comment.findMany({
@@ -82,6 +95,9 @@ export async function POST(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
   try {
+    const permission = await checkPermission('manage:content');
+    if (!permission.success) return permission.response;
+
     const data = await request.json();
     const { id, status } = data;
 
@@ -97,6 +113,9 @@ export async function PUT(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   try {
+    const permission = await checkPermission('manage:content');
+    if (!permission.success) return permission.response;
+
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');
     if (!id) {

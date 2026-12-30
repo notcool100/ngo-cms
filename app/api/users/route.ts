@@ -15,6 +15,9 @@ const userCreateSchema = z.object({
 
 export async function GET() {
 	try {
+		const permission = await checkPermission("manage:content");
+		if (!permission.success) return permission.response;
+
 		const users = await prisma.user.findMany({
 			select: {
 				id: true,

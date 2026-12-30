@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import type { PublicationType } from "@prisma/client";
+import { checkPermission } from "@/lib/api-permissions";
 
 export async function GET(request: NextRequest) {
 	try {
@@ -15,6 +16,11 @@ export async function GET(request: NextRequest) {
 		const featured = searchParams.get("featured") === "true";
 		const categoryId = searchParams.get("categoryId") || undefined;
 		const admin = searchParams.get("admin") === "true";
+
+		if (admin) {
+			const permission = await checkPermission("manage:publications");
+			if (!permission.success) return permission.response;
+		}
 
 		if (id) {
 			const publication = await prisma.publication.findUnique({
@@ -32,7 +38,11 @@ export async function GET(request: NextRequest) {
 				},
 			});
 
-			if (!publication) {
+			if (
+				!publication ||
+				(!publication.published &&
+					!(await checkPermission("manage:publications")).success)
+			) {
 				return NextResponse.json(
 					{ error: "Publication not found" },
 					{ status: 404 },
@@ -58,7 +68,11 @@ export async function GET(request: NextRequest) {
 				},
 			});
 
-			if (!publication) {
+			if (
+				!publication ||
+				(!publication.published &&
+					!(await checkPermission("manage:publications")).success)
+			) {
 				return NextResponse.json(
 					{ error: "Publication not found" },
 					{ status: 404 },
@@ -107,6 +121,9 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
 	try {
+		const permission = await checkPermission("manage:publications");
+		if (!permission.success) return permission.response;
+
 		const body = await request.json();
 
 		const {
@@ -209,6 +226,9 @@ export async function POST(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
 	try {
+		const permission = await checkPermission("manage:publications");
+		if (!permission.success) return permission.response;
+
 		const data = await request.json();
 		const {
 			slug: currentSlug,
@@ -322,6 +342,9 @@ export async function PUT(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
 	try {
+		const permission = await checkPermission("manage:publications");
+		if (!permission.success) return permission.response;
+
 		const { searchParams } = new URL(request.url);
 		const id = searchParams.get("id");
 

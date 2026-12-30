@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
 import prismadb from "@/lib/prismadb";
+import { checkPermission } from "@/lib/api-permissions";
 
 export async function GET(
 	req: Request,
@@ -25,6 +24,13 @@ export async function GET(
 			},
 		});
 
+		if (
+			!notice ||
+			(!notice.published && !(await checkPermission("manage:notices")).success)
+		) {
+			return NextResponse.json({ error: "Notice not found" }, { status: 404 });
+		}
+
 		return NextResponse.json(notice);
 	} catch (error) {
 		console.log("[NOTICE_GET]", error);
@@ -37,10 +43,8 @@ export async function PATCH(
 	{ params }: { params: { noticeId: string } },
 ) {
 	try {
-		const session = await getServerSession(authOptions);
-		if (!session || !session.user) {
-			return new NextResponse("Unauthorized", { status: 401 });
-		}
+		const permission = await checkPermission("manage:notices");
+		if (!permission.success) return permission.response;
 
 		const body = await req.json();
 		const { title, content, important, published, expiresAt } = body;
@@ -82,10 +86,8 @@ export async function DELETE(
 	{ params }: { params: { noticeId: string } },
 ) {
 	try {
-		const session = await getServerSession(authOptions);
-		if (!session || !session.user) {
-			return new NextResponse("Unauthorized", { status: 401 });
-		}
+		const permission = await checkPermission("manage:notices");
+		if (!permission.success) return permission.response;
 
 		if (!params.noticeId) {
 			return new NextResponse("Notice id is required", { status: 400 });

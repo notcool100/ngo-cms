@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { hasPermission } from "@/lib/permissions";
+import { checkPermission } from "@/lib/api-permissions";
 
 export async function GET(request: NextRequest) {
 	try {
@@ -29,7 +30,11 @@ export async function GET(request: NextRequest) {
 				},
 			});
 
-			if (!notice) {
+			if (
+				!notice ||
+				(!notice.published &&
+					!(await checkPermission("manage:notices")).success)
+			) {
 				return NextResponse.json(
 					{ error: "Notice not found" },
 					{ status: 404 },
@@ -82,6 +87,9 @@ export async function GET(request: NextRequest) {
 
 export async function POST(req: Request) {
 	try {
+		const permission = await checkPermission("manage:notices");
+		if (!permission.success) return permission.response;
+
 		const session = await getServerSession(authOptions);
 		if (!session || !session.user) {
 			return new NextResponse("Unauthorized", { status: 401 });

@@ -11,7 +11,7 @@ export async function GET(req: Request) {
 		const session = await getServerSession(authOptions);
 
 		// Check if user has permission to download reports
-		const permissionCheck = await checkPermission(session, "download:reports");
+		const permissionCheck = await checkPermission("download:reports");
 		if (!permissionCheck.success) {
 			return permissionCheck.response;
 		}

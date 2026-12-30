@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
+import { checkPermission } from '@/lib/api-permissions';
 
 export async function GET() {
   try {
@@ -29,6 +30,9 @@ export async function GET() {
 
 export async function PUT(request: NextRequest) {
   try {
+    const permission = await checkPermission('manage:content');
+    if (!permission.success) return permission.response;
+
     const data = await request.json();
     const { 
       id, 

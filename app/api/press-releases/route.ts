@@ -4,6 +4,7 @@ import type { Session } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { hasPermission } from "@/lib/permissions";
+import { checkPermission } from "@/lib/api-permissions";
 
 interface SessionUser {
 	id: string;
@@ -46,7 +47,11 @@ export async function GET(request: NextRequest) {
 				},
 			});
 
-			if (!pressRelease) {
+			if (
+				!pressRelease ||
+				(!pressRelease.published &&
+					!(await checkPermission("manage:press-releases")).success)
+			) {
 				return NextResponse.json(
 					{ error: "Press release not found" },
 					{ status: 404 },
@@ -70,7 +75,11 @@ export async function GET(request: NextRequest) {
 				},
 			});
 
-			if (!pressRelease) {
+			if (
+				!pressRelease ||
+				(!pressRelease.published &&
+					!(await checkPermission("manage:press-releases")).success)
+			) {
 				return NextResponse.json(
 					{ error: "Press release not found" },
 					{ status: 404 },
