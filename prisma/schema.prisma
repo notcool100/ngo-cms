@@ -296,7 +296,7 @@ model SiteSettings {
   id                 String   @id @default(cuid())
   siteName           String   @default("INWOLAG")
   siteDescription    String   @default("Indigenous Women Legal Awareness Group (INWOLAG) advances Indigenous women's rights, access to justice, collective rights, gender-just climate action, and evidence-based advocacy in Nepal.")
-  contactEmail       String   @default("admin@inwolag.org.np")
+  contactEmail       String   @default("inwolag9@gmail.com")
   maintenanceMode    Boolean  @default(false)
   backupFrequency    String   @default("weekly")
   cacheLifetime      Int      @default(3600)

@@ -109,9 +109,9 @@ export default function ContactPage() {
 						},
 						{
 							icon: <MapPin className="h-6 w-6" />,
-							title: "Reach",
-							description: "Working across Nepal in communities facing major rights challenges.",
-							value: "40 districts across all seven provinces",
+							title: "Office",
+							description: "Working across 40 districts in all seven provinces of Nepal.",
+							value: `${INWOLAG_CONTENT.address}, Nepal`,
 						},
 						{
 							icon: <Scale className="h-6 w-6" />,

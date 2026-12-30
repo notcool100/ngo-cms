@@ -46,9 +46,12 @@ const BLOG_SETTINGS = {
 		"Research, publications, and updates from Indigenous Women Legal Awareness Group (INWOLAG).",
 };
 
+/** Admin login. Separate from the public contact email, which can change. */
+const ADMIN_EMAIL = "admin@inwolag.org.np";
+
 /** Creates the admin once. An existing account, and its password, is left alone. */
 async function ensureAdmin(prisma: PrismaClient) {
-	const email = INWOLAG_CONTENT.contactEmail;
+	const email = ADMIN_EMAIL;
 	const existing = await prisma.user.findUnique({ where: { email } });
 	if (existing) return existing;
 

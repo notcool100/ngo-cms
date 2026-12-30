@@ -25,7 +25,8 @@ const aboutObjectives = [
 
 export const INWOLAG_CONTENT = {
 	siteName: "INWOLAG",
-	contactEmail: "admin@inwolag.org.np",
+	contactEmail: "inwolag9@gmail.com",
+	address: "Manbhawan, Lalitpur",
 	siteDescription:
 		"Indigenous Women Legal Awareness Group (INWOLAG) advances Indigenous women's rights, access to justice, collective rights, gender-just climate action, and evidence-based advocacy in Nepal.",
 	slogan: [
